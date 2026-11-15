@@ -1,15 +1,20 @@
 "use client";
 
+export const dynamic = "force-dynamic";
+
 import Image from "next/image";
 import styles from "./writePage.module.css";
 import { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
+import nextDynamic from "next/dynamic";
 import "react-quill/dist/quill.bubble.css";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useUploadThing } from "../utils/uploadthing";
 
-const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
+const ReactQuill = nextDynamic(() => import("react-quill"), {
+  ssr: false,
+  loading: () => <p>Carregando editor...</p>,
+});
 
 const WritePage = () => {
   const { status } = useSession();
