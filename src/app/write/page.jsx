@@ -3,11 +3,13 @@
 import Image from "next/image";
 import styles from "./writePage.module.css";
 import { useEffect, useState } from "react";
-import ReactQuill from "react-quill";
+import dynamic from "next/dynamic";
 import "react-quill/dist/quill.bubble.css";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useUploadThing } from "../utils/uploadthing";
+
+const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 
 const WritePage = () => {
   const { status } = useSession();
@@ -18,13 +20,12 @@ const WritePage = () => {
   const [file, setFile] = useState(null);
   const [media, setMedia] = useState("");
   const [title, setTitle] = useState("");
-  const [catSlug, setCatSlug] = useState("");
+  const [catSlug, setCatSlug] = useState("tecnologia");
 
   // Hook do UploadThing conectado ao endpoint "imageUploader" do core.js
   const { startUpload, isUploading } = useUploadThing("imageUploader", {
     onClientUploadComplete: (res) => {
       if (res && res[0]) {
-        // Pega a URL retornada pelo UploadThing e salva no estado media
         const uploadedUrl = res[0].ufsUrl || res[0].url;
         setMedia(uploadedUrl);
         alert("Imagem enviada com sucesso!");
@@ -41,6 +42,7 @@ const WritePage = () => {
     if (file) {
       startUpload([file]);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [file]);
 
   // Redireciona para a home se NÃO estiver logado
@@ -57,12 +59,19 @@ const WritePage = () => {
   const slugify = (str) =>
     str
       .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
       .trim()
       .replace(/[^\w\s-]/g, "")
       .replace(/[\s_-]+/g, "-")
       .replace(/^-+|-+$/g, "");
 
   const handleSubmit = async () => {
+    if (!title.trim() || !value.trim()) {
+      alert("Preencha o título e o conteúdo antes de publicar.");
+      return;
+    }
+
     const res = await fetch("/api/posts", {
       method: "POST",
       headers: {
@@ -73,7 +82,7 @@ const WritePage = () => {
         desc: value,
         img: media,
         slug: slugify(title),
-        catSlug: catSlug || "style", // Usa a categoria digitada ou um padrão
+        catSlug: catSlug || "tecnologia",
       }),
     });
 
@@ -87,22 +96,28 @@ const WritePage = () => {
     <div className={styles.container}>
       <input
         type="text"
-        placeholder="Title"
+        placeholder="Título"
         className={styles.input}
         onChange={(e) => setTitle(e.target.value)}
       />
       <select
         className={styles.select}
+        value={catSlug}
         onChange={(e) => setCatSlug(e.target.value)}
-        defaultValue="tecnologia"
       >
         <option value="tecnologia">Tecnologia</option>
         <option value="codigo">Código</option>
         <option value="empreendedorismo">Empreendedorismo</option>
         <option value="cultura">Cultura</option>
+        <option value="ia">Inteligência Artificial</option>
+        <option value="financas">Finanças</option>
       </select>
       <div className={styles.editor}>
-        <button className={styles.button} onClick={() => setOpen(!open)}>
+        <button
+          className={styles.button}
+          type="button"
+          onClick={() => setOpen(!open)}
+        >
           <Image src="/plus.png" alt="" width={16} height={16} />
         </button>
         {open && (
