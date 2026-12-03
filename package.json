@@ -12,6 +12,7 @@
     "@auth/prisma-adapter": "^2.11.3",
     "@prisma/client": "^6.19.3",
     "@uploadthing/react": "^7.3.3",
+    "@vercel/analytics": "^2.0.1",
     "eslint": "8.48.0",
     "eslint-config-next": "13.4.19",
     "firebase": "^13.2.0",

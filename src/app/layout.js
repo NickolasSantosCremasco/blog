@@ -5,6 +5,7 @@ import { Inter } from 'next/font/google'
 import { ThemeContextProvider } from '../context/ThemeContext'
 import ThemeProvider from '../providers/ThemeProvider'
 import AuthProvider from '../providers/AuthProvider'
+import { Analytics } from "@vercel/analytics/next"
 
 const inter = Inter({ subsets: ['latin'] })
 
