@@ -1,6 +1,6 @@
-import { getAuthSession } from "../../utils/auth";
+import { getAuthSession } from "../utils/auth";
 import { redirect } from "next/navigation";
-import prisma from "../../utils/connect";
+import prisma from "../utils/connect";
 import Link from "next/link";
 import styles from "./admin.module.css";
 import DeletePostButton from "./DeletePostButton";
