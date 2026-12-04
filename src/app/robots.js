@@ -1,11 +1,12 @@
 export default function robots() {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+  const baseUrl =
+    process.env.NEXT_PUBLIC_BASE_URL || "https://nickolascremascoblog.vercel.app";
 
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/write", "/api/"],
+      disallow: ["/admin", "/write", "/api/"],
     },
     sitemap: `${baseUrl}/sitemap.xml`,
   };
