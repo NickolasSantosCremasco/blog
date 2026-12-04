@@ -45,6 +45,11 @@ model Session {
  
   @@map("sessions")
 }
+
+enum Role {
+  USER
+  ADMIN
+}
  
 model User {
   id            String    @id @default(cuid()) @map("_id")
@@ -52,6 +57,7 @@ model User {
   email         String?   @unique
   emailVerified DateTime? @map("email_verified")
   image         String?
+  role          Role      @default(USER)
   accounts      Account[]
   sessions      Session[]
   posts         Post[]

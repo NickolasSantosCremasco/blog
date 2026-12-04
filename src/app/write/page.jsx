@@ -17,7 +17,7 @@ const ReactQuill = nextDynamic(() => import("react-quill"), {
 });
 
 const WritePage = () => {
-  const { status } = useSession();
+  const { data: session, status } = useSession();
   const router = useRouter();
 
   const [open, setOpen] = useState(false);
@@ -26,6 +26,7 @@ const WritePage = () => {
   const [media, setMedia] = useState("");
   const [title, setTitle] = useState("");
   const [catSlug, setCatSlug] = useState("tecnologia");
+  const [isPublishing, setIsPublishing] = useState(false);
 
   // Hook do UploadThing conectado ao endpoint "imageUploader" do core.js
   const { startUpload, isUploading } = useUploadThing("imageUploader", {
@@ -50,15 +51,18 @@ const WritePage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [file]);
 
-  // Redireciona para a home se NÃO estiver logado
+  // Redireciona para a home se não estiver logado OU se não for ADMIN
   useEffect(() => {
     if (status === "unauthenticated") {
       router.push("/");
+    } else if (status === "authenticated" && session?.user?.role !== "ADMIN") {
+      router.push("/");
     }
-  }, [status, router]);
+  }, [status, session, router]);
 
-  if (status === "loading") {
-    return <div className={styles.loading}>Loading...</div>;
+  // Bloqueia a renderização do editor enquanto valida ou se não tiver permissão
+  if (status === "loading" || session?.user?.role !== "ADMIN") {
+    return <div className={styles.loading}>Verificando permissões...</div>;
   }
 
   const slugify = (str) =>
@@ -77,23 +81,35 @@ const WritePage = () => {
       return;
     }
 
-    const res = await fetch("/api/posts", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        title,
-        desc: value,
-        img: media,
-        slug: slugify(title),
-        catSlug: catSlug || "tecnologia",
-      }),
-    });
+    setIsPublishing(true);
 
-    if (res.status === 200) {
+    try {
+      const res = await fetch("/api/posts", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          title,
+          desc: value,
+          img: media,
+          slug: slugify(title),
+          catSlug: catSlug || "tecnologia",
+        }),
+      });
+
       const data = await res.json();
-      router.push(`/posts/${data.slug}`);
+
+      if (res.ok) {
+        router.push(`/posts/${data.slug}`);
+      } else {
+        alert(data.message || "Erro ao publicar o artigo.");
+      }
+    } catch (error) {
+      console.error("Erro na requisição:", error);
+      alert("Erro de conexão ao tentar publicar.");
+    } finally {
+      setIsPublishing(false);
     }
   };
 
@@ -160,9 +176,13 @@ const WritePage = () => {
       <button
         className={styles.publish}
         onClick={handleSubmit}
-        disabled={isUploading}
+        disabled={isUploading || isPublishing}
       >
-        {isUploading ? "Enviando imagem..." : "Publicar"}
+        {isUploading
+          ? "Enviando imagem..."
+          : isPublishing
+          ? "Publicando..."
+          : "Publicar"}
       </button>
     </div>
   );
