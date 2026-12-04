@@ -1,89 +1,177 @@
-
-
-.editor {
-    display: flex;
-    gap: 20px;
-    height: 700px;
-    position: relative;
+.container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
-.button, .addButton {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background-color: transparent;
-    border: 1px solid var(--textColor);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
+.editor {
+  display: flex;
+  gap: 20px;
+  height: 700px;
+  position: relative;
+}
+
+.button,
+.addButton {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 1px solid var(--textColor);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 .addButton {
-    border-color: #1a8917;
+  border-color: #1a8917;
 }
 
 .add {
-    display: flex;
-    gap: 20px;
-    background-color: var(--bg);
-    position: absolute;
-    z-index: 999;
-    width: 100%;
-    left: 50px;
+  display: flex;
+  gap: 20px;
+  background-color: var(--bg);
+  position: absolute;
+  z-index: 999;
+  width: calc(100% - 50px);
+  left: 50px;
 }
 
 .input {
-    padding: 50px;
-    font-size: 64px;
-    border: none;
-    outline: none;
-    background-color: transparent;
-    color: var(--textColor);
+  width: 100%;
+  padding: 50px;
+  font-size: 64px;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: var(--textColor);
 }
 
 .input::placeholder {
-    color: #b3b3b1;
-}
-
-.textArea {
-    width: 100%;
+  color: #b3b3b1;
 }
 
 .select {
-    margin: 0 50px 30px 50px;
-    padding: 10px 20px;
-    width: max-content;
-    border-radius: 8px;
-    border: 1px solid var(--softTextColor);
-    background-color: var(--bg);
-    color: var(--textColor);
-    font-size: 16px;
-    cursor: pointer;
-    outline: none;
+  margin: 0 50px 30px 50px;
+  padding: 10px 20px;
+  width: max-content;
+  border-radius: 8px;
+  border: 1px solid var(--softTextColor);
+  background-color: var(--bg);
+  color: var(--textColor);
+  font-size: 16px;
+  cursor: pointer;
+  outline: none;
 }
 
 .select:focus {
-    border-color: #1a8917;
+  border-color: #1a8917;
 }
 
 .select option {
-    background-color: var(--bg);
-    color: var(--textColor);
+  background-color: var(--bg);
+  color: var(--textColor);
 }
 
 .textArea {
-    width: 100%;
+  width: 100%;
 }
 
 .publish {
-    position: absolute;
-    top: 30px;
-    right: 20px;
-    padding: 10px 20px;
-    border: none;
-    background-color: #1a8917;
-    color: white;
-    cursor: pointer;
-    border-radius: 20px;
+  position: absolute;
+  top: 30px;
+  right: 20px;
+  padding: 10px 20px;
+  border: none;
+  background-color: #1a8917;
+  color: white;
+  cursor: pointer;
+  border-radius: 20px;
+}
+
+.publish:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loading {
+  padding: 50px;
+  font-size: 18px;
+  color: var(--softTextColor);
+}
+
+/* =========================================
+   MEDIA QUERIES (RESPONSIVIDADE)
+========================================= */
+
+/* Notebooks menores e Tablets (<= 1024px) */
+@media screen and (max-width: 1024px) {
+  .input {
+    padding: 40px 20px;
+    font-size: 48px;
+  }
+
+  .select {
+    margin: 0 20px 24px 20px;
+  }
+}
+
+/* Tablets em retrato (<= 768px) */
+@media screen and (max-width: 768px) {
+  .input {
+    padding: 30px 10px;
+    font-size: 38px;
+  }
+
+  .select {
+    margin: 0 10px 20px 10px;
+  }
+
+  .editor {
+    height: 550px;
+  }
+}
+
+/* Smartphones (<= 640px) */
+@media screen and (max-width: 640px) {
+  .input {
+    padding: 20px 0;
+    font-size: 28px;
+  }
+
+  .select {
+    margin: 0 0 20px 0;
+    width: 100%;
+  }
+
+  .editor {
+    flex-direction: column;
+    height: auto;
+    min-height: 450px;
+    gap: 14px;
+  }
+
+  /* Evita que o menu de mídia fique sobreposto ou corte na direita no mobile */
+  .add {
+    position: static;
+    width: 100%;
+    left: 0;
+    gap: 14px;
+  }
+
+  .textArea {
+    min-height: 380px;
+  }
+
+  /* Tira o absolute do botão Publicar para não bater em cima do título no celular */
+  .publish {
+    position: static;
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: 600;
+  }
 }
