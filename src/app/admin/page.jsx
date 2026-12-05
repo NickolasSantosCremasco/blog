@@ -14,7 +14,7 @@ export default async function AdminDashboard() {
     redirect("/");
   }
 
-  const [posts, totalComments, totalUsers] = await Promise.all([
+  const [posts, stories, totalComments, totalUsers] = await Promise.all([
     prisma.post.findMany({
       orderBy: { createdAt: "desc" },
       select: {
@@ -23,6 +23,15 @@ export default async function AdminDashboard() {
         slug: true,
         views: true,
         catSlug: true,
+        createdAt: true,
+      },
+    }),
+    prisma.webStory.findMany({
+      orderBy: { createdAt: "desc" },
+      select: {
+        id: true,
+        title: true,
+        slug: true,
         createdAt: true,
       },
     }),
@@ -36,15 +45,26 @@ export default async function AdminDashboard() {
     <main className={styles.container}>
       <header className={styles.header}>
         <h1 className={styles.title}>Painel Administrativo</h1>
-        <Link href="/write" className={styles.newBtn}>
-          + Novo Artigo
-        </Link>
+        <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+          <Link
+            href="/admin/web-stories/new"
+            className={styles.editBtn}
+            style={{ padding: "12px 24px", borderRadius: "20px", fontWeight: 600 }}
+          >
+            + Novo Web Story
+          </Link>
+          <Link href="/write" className={styles.newBtn}>
+            + Novo Artigo
+          </Link>
+        </div>
       </header>
 
       <section className={styles.statsGrid}>
         <div className={styles.statCard}>
-          <span className={styles.statLabel}>Total de Artigos</span>
-          <span className={styles.statValue}>{posts.length}</span>
+          <span className={styles.statLabel}>Artigos / Web Stories</span>
+          <span className={styles.statValue}>
+            {posts.length} / {stories.length}
+          </span>
         </div>
         <div className={styles.statCard}>
           <span className={styles.statLabel}>Visualizações Totais</span>
@@ -58,11 +78,12 @@ export default async function AdminDashboard() {
         </div>
       </section>
 
+      {/* Tabela de Artigos */}
       <div className={styles.tableWrapper}>
         <table className={styles.table}>
           <thead>
             <tr>
-              <th>Título</th>
+              <th>Título do Artigo</th>
               <th>Categoria</th>
               <th>Views</th>
               <th>Data</th>
@@ -100,6 +121,51 @@ export default async function AdminDashboard() {
                         Editar
                       </Link>
                       <DeletePostButton slug={post.slug} title={post.title} />
+                    </div>
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Tabela de Web Stories */}
+      <div className={styles.tableWrapper}>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th>Título do Web Story</th>
+              <th>Slug</th>
+              <th>Data</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {stories.length === 0 ? (
+              <tr>
+                <td colSpan={4}>Nenhum Web Story publicado ainda.</td>
+              </tr>
+            ) : (
+              stories.map((story) => (
+                <tr key={story.id}>
+                  <td>
+                    <strong>{story.title}</strong>
+                  </td>
+                  <td>{story.slug}</td>
+                  <td>
+                    {new Date(story.createdAt).toLocaleDateString("pt-BR")}
+                  </td>
+                  <td>
+                    <div className={styles.actions}>
+                      <a
+                        href={`/web-stories/${story.slug}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.viewBtn}
+                      >
+                        Ver Story (AMP)
+                      </a>
                     </div>
                   </td>
                 </tr>

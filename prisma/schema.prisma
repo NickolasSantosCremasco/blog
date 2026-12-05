@@ -65,6 +65,17 @@ model User {
 
   @@map("users")
 }
+
+model WebStory {
+  id        String   @id @default(cuid()) @map("_id")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  slug      String   @unique
+  title     String
+  posterImg String   // Imagem de capa vertical (720x1280px)
+  slides    Json     // Array: [{ title, text, image, ctaUrl?, ctaText? }]
+  postSlug  String?  // Opcional: slug do artigo completo vinculado
+}
  
 model VerificationToken {
   identifier String @id @map("_id")
