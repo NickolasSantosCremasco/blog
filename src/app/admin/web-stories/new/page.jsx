@@ -2,7 +2,7 @@
 
 export const dynamic = "force-dynamic";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useUploadThing } from "../../../utils/uploadthing";
@@ -29,23 +29,33 @@ export default function NewWebStoryPage() {
     emptySlide(),
     emptySlide(),
   ]);
-  const [uploadingTarget, setUploadingTarget] = useState(null); // "poster" ou índice numérico do slide
+  const [uploadingTarget, setUploadingTarget] = useState(null);
+  const uploadingTargetRef = useRef(null);
   const [isSaving, setIsSaving] = useState(false);
+
+  const updateSlide = (index, field, value) => {
+    setSlides((prev) =>
+      prev.map((slide, i) => (i === index ? { ...slide, [field]: value } : slide))
+    );
+  };
 
   const { startUpload, isUploading } = useUploadThing("imageUploader", {
     onClientUploadComplete: (res) => {
+      const target = uploadingTargetRef.current;
       if (res && res[0]) {
         const url = res[0].ufsUrl || res[0].url;
-        if (uploadingTarget === "poster") {
+        if (target === "poster") {
           setPosterImg(url);
-        } else if (typeof uploadingTarget === "number") {
-          updateSlide(uploadingTarget, "image", url);
+        } else if (typeof target === "number") {
+          updateSlide(target, "image", url);
         }
       }
+      uploadingTargetRef.current = null;
       setUploadingTarget(null);
     },
     onUploadError: (error) => {
       alert(`Erro no upload: ${error.message}`);
+      uploadingTargetRef.current = null;
       setUploadingTarget(null);
     },
   });
@@ -74,14 +84,9 @@ export default function NewWebStoryPage() {
 
   const handleImagePick = (file, target) => {
     if (!file) return;
+    uploadingTargetRef.current = target;
     setUploadingTarget(target);
     startUpload([file]);
-  };
-
-  const updateSlide = (index, field, value) => {
-    setSlides((prev) =>
-      prev.map((slide, i) => (i === index ? { ...slide, [field]: value } : slide))
-    );
   };
 
   const addSlide = () => {
@@ -273,7 +278,11 @@ export default function NewWebStoryPage() {
           className={styles.submitBtn}
           disabled={isUploading || isSaving}
         >
-          {isSaving ? "Publicando Story..." : "Publicar Web Story AMP"}
+          {isUploading
+            ? "Aguardando envio de imagem..."
+            : isSaving
+            ? "Publicando Story..."
+            : "Publicar Web Story AMP"}
         </button>
       </form>
     </main>
