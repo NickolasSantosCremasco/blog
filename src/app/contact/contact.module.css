@@ -1,0 +1,474 @@
+.container {
+    --accent: #e8a817; /* mesmo amarelo do Featured */
+    --error: #ff7957;
+    --line: rgba(128, 128, 128, 0.4);
+    margin-top: 30px;
+    padding-bottom: 60px;
+}
+
+/* ---------- Título (mesmo padrão do Featured) ---------- */
+.title {
+    font-size: clamp(2.6rem, 8.2vw, 6.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+}
+
+.mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding: 0.08em 0 0.14em;
+    margin: -0.08em 0 -0.14em;
+}
+
+.word {
+    display: inline-block;
+    opacity: 0;
+    will-change: transform;
+}
+
+.hl {
+    position: relative;
+    display: inline-block;
+}
+
+.underline {
+  position: absolute;
+  left: -1%;
+  bottom: -0.06em;
+  width: 102%;
+  height: 0.22em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.underline path {
+  fill: var(--accent, #e8a817);
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path;
+}
+
+/* ---------- Entrada em blur + varredura (mesmo padrão das categorias) ---------- */
+.reveal {
+    --p: 100;
+    opacity: 0;
+    filter: blur(14px);
+    -webkit-mask-image: linear-gradient(
+        90deg,
+        #000 calc(var(--p) * 1%),
+        transparent calc(var(--p) * 1% + 35%)
+    );
+    mask-image: linear-gradient(
+        90deg,
+        #000 calc(var(--p) * 1%),
+        transparent calc(var(--p) * 1% + 35%)
+    );
+}
+
+/* ---------- Layout ---------- */
+.layout {
+    margin-top: clamp(36px, 6vw, 72px);
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* ---------- Máquina de escrever ---------- */
+.intro {
+    font-size: clamp(1rem, 0.5vw + 0.9rem, 1.2rem);
+    line-height: 1.75;
+    font-weight: 300;
+    color: var(--softTextColor);
+    max-width: 46ch;
+}
+
+.typeWord {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.ch {
+    opacity: 0;
+}
+
+.cursor {
+    display: inline-block;
+    position: relative;
+    width: 0;
+    height: 1em;
+    vertical-align: -0.14em;
+}
+
+.cursor::after {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--accent);
+    animation: blink 1.05s step-end infinite;
+}
+
+.typing::after {
+    animation: none;
+    opacity: 1;
+}
+
+@keyframes blink {
+    0%,
+    49% {
+        opacity: 1;
+    }
+    50%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ---------- E-mail direto ---------- */
+.smallLabel {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--softTextColor);
+}
+
+.mailBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mailLink {
+    width: max-content;
+    max-width: 100%;
+    font-size: clamp(1.15rem, 1.6vw + 0.6rem, 1.7rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 2px;
+    padding-bottom: 4px;
+    transition: background-size 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.mailLink:hover,
+.mailLink:focus-visible {
+    background-size: 100% 2px;
+}
+
+/* ---------- Formulário ---------- */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Motivos (chips retos, sem pílula) */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    border: 0;
+    padding: 0;
+    margin: 0 0 14px;
+    min-width: 0;
+}
+
+.chips .smallLabel {
+    width: 100%;
+    padding: 0;
+    margin-bottom: 4px;
+    float: left;
+}
+
+.chip {
+    position: relative;
+    cursor: pointer;
+}
+
+.chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.chip span {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-size: 0.95rem;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.chip:hover span {
+    border-color: var(--accent);
+}
+
+.chip input:checked + span {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0b1020;
+    font-weight: 500;
+}
+
+.chip input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Campos com label flutuante + linha que se desenha no foco */
+.field {
+    position: relative;
+    padding-top: 22px;
+}
+
+.input {
+    display: block;
+    width: 100%;
+    padding: 12px 0 10px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1.1rem;
+    outline: none;
+}
+
+.textarea {
+    resize: none;
+    line-height: 1.6;
+}
+
+.label {
+    position: absolute;
+    left: 0;
+    top: 36px;
+    color: var(--softTextColor);
+    font-size: 1.1rem;
+    pointer-events: none;
+    transform-origin: left top;
+    transition:
+        top 0.35s cubic-bezier(0.7, 0, 0.2, 1),
+        font-size 0.35s cubic-bezier(0.7, 0, 0.2, 1),
+        color 0.3s ease,
+        letter-spacing 0.35s ease;
+}
+
+.input:focus + .label,
+.input:not(:placeholder-shown) + .label {
+    top: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.input:focus + .label {
+    color: var(--accent);
+}
+
+.line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 22px; /* alinha com a borda do input (acima da área do erro) */
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.input:focus ~ .line {
+    transform: scaleX(1);
+}
+
+.input[aria-invalid="true"] {
+    border-bottom-color: var(--error);
+}
+
+.error {
+    display: block;
+    min-height: 1.3em; /* reserva o espaço: o layout não pula */
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: var(--error);
+}
+
+/* Honeypot */
+.honey {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* ---------- Botão (mesmo padrão do Featured) ---------- */
+.btnWrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+    margin-top: 6px;
+}
+
+.button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    border: none;
+    border-radius: 2px;
+    background-color: #f2f2f2;
+    color: #0b1020;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.button:hover::before,
+.button:focus-visible::before {
+    transform: scaleX(1);
+}
+
+.arrowIcon {
+    transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.button:hover .arrowIcon,
+.button:focus-visible .arrowIcon {
+    transform: translateX(5px);
+}
+
+.button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.button:disabled {
+    cursor: progress;
+    opacity: 0.75;
+}
+
+.formError {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--error);
+}
+
+.formError a {
+    text-decoration: underline;
+}
+
+/* ---------- Sucesso ---------- */
+.success {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-top: 22px;
+}
+
+.okTitle {
+    font-size: clamp(1.8rem, 3vw + 0.6rem, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+}
+
+.okText {
+    font-size: clamp(1rem, 0.5vw + 0.9rem, 1.2rem);
+    line-height: 1.7;
+    font-weight: 300;
+    color: var(--softTextColor);
+    max-width: 44ch;
+}
+
+.ghost {
+    width: max-content;
+    padding: 0 0 4px;
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 2px;
+    transition: background-size 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.ghost:hover,
+.ghost:focus-visible {
+    background-size: 100% 2px;
+}
+
+/* ---------- Responsivo ---------- */
+@media screen and (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .info {
+        gap: 28px;
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .btnWrap {
+        align-items: stretch;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button::before,
+    .arrowIcon,
+    .line,
+    .label,
+    .mailLink,
+    .ghost,
+    .chip span {
+        transition: none;
+    }
+}
