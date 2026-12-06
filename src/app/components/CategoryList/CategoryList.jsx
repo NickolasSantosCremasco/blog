@@ -21,4 +21,4 @@ const CategoryList = async () => {
   return <CategoryGrid data={data} />;
 };
 
-export default CategoryList;
+export default CategoryList; 
