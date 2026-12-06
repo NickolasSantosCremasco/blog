@@ -26,6 +26,7 @@ const WritePage = () => {
   const [media, setMedia] = useState("");
   const [title, setTitle] = useState("");
   const [catSlug, setCatSlug] = useState("tecnologia");
+  const [tagsInput, setTagsInput] = useState("");
   const [isPublishing, setIsPublishing] = useState(false);
 
   // Hook do UploadThing conectado ao endpoint "imageUploader" do core.js
@@ -75,6 +76,26 @@ const WritePage = () => {
       .replace(/[\s_-]+/g, "-")
       .replace(/^-+|-+$/g, "");
 
+  // Converte "Next.js, #Arquitetura, Prisma" -> ["nextjs", "arquitetura", "prisma"]
+  const parseTags = (raw) => [
+    ...new Set(
+      raw
+        .split(",")
+        .map((tag) =>
+          tag
+            .trim()
+            .replace(/^#+/, "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^\w-]/g, "")
+        )
+        .filter(Boolean)
+    ),
+  ];
+
+  const previewTags = parseTags(tagsInput);
+
   const handleSubmit = async () => {
     if (!title.trim() || !value.trim()) {
       alert("Preencha o título e o conteúdo antes de publicar.");
@@ -95,6 +116,7 @@ const WritePage = () => {
           img: media,
           slug: slugify(title),
           catSlug: catSlug || "tecnologia",
+          tags: previewTags,
         }),
       });
 
@@ -119,8 +141,10 @@ const WritePage = () => {
         type="text"
         placeholder="Título"
         className={styles.input}
+        value={title}
         onChange={(e) => setTitle(e.target.value)}
       />
+
       <select
         className={styles.select}
         value={catSlug}
@@ -133,6 +157,26 @@ const WritePage = () => {
         <option value="ia">Inteligência Artificial</option>
         <option value="financas">Finanças</option>
       </select>
+
+      <div className={styles.tagsWrapper}>
+        <input
+          type="text"
+          placeholder="Tags / palavras-chave separadas por vírgula (ex: nextjs, prisma, arquitetura)"
+          className={styles.tagsInput}
+          value={tagsInput}
+          onChange={(e) => setTagsInput(e.target.value)}
+        />
+        {previewTags.length > 0 && (
+          <div className={styles.tagsPreview}>
+            {previewTags.map((tag) => (
+              <span key={tag} className={styles.tagBadge}>
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+
       <div className={styles.editor}>
         <button
           className={styles.button}
@@ -173,6 +217,7 @@ const WritePage = () => {
           placeholder="Conte sua história..."
         />
       </div>
+
       <button
         className={styles.publish}
         onClick={handleSubmit}

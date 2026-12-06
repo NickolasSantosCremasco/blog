@@ -14,7 +14,7 @@ gsap.registerPlugin(useGSAP);
    { name, email, message, reason, website }
    `website` é um campo isca (honeypot): se chegar preenchido, é bot.
    Resposta esperada: status 2xx = sucesso, qualquer outro = erro. */
-const CONTACT_EMAIL = "seuemail@exemplo.com";
+const CONTACT_EMAIL = "nck.tec.suporte@gmail.com";
 const ENDPOINT = "/api/contact";
 
 const INTRO =

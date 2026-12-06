@@ -2,12 +2,13 @@ import { getAuthSession } from "../../utils/auth";
 import prisma from "../../utils/connect";
 import { NextResponse } from "next/server";
 
-// PEGAR TODOS OS POSTS (COM PAGINAÇÃO, FILTRO DE CATEGORIA E MODO ADMIN)
+// PEGAR TODOS OS POSTS (COM PAGINAÇÃO, FILTRO DE CATEGORIA, TAG E MODO ADMIN)
 export const GET = async (req) => {
   const { searchParams } = new URL(req.url);
 
   const page = parseInt(searchParams.get("page")) || 1;
   const cat = searchParams.get("cat");
+  const tag = searchParams.get("tag")?.trim().toLowerCase();
   const all = searchParams.get("all") === "true";
 
   // Permite listar todos os posts sem paginação apenas se o solicitante for ADMIN
@@ -44,6 +45,7 @@ export const GET = async (req) => {
     orderBy: { createdAt: "desc" },
     where: {
       ...(cat && { catSlug: cat }),
+      ...(tag && { tags: { has: tag } }),
     },
   };
 
@@ -83,7 +85,7 @@ export const POST = async (req) => {
 
   try {
     const body = await req.json();
-    const { title, desc, img, slug, catSlug } = body;
+    const { title, desc, img, slug, catSlug, tags } = body;
 
     if (!title?.trim() || !desc?.trim() || !slug?.trim()) {
       return new NextResponse(
@@ -92,6 +94,16 @@ export const POST = async (req) => {
       );
     }
 
+    const cleanTags = Array.isArray(tags)
+      ? [
+          ...new Set(
+            tags
+              .map((t) => String(t).trim().toLowerCase().replace(/^#+/, ""))
+              .filter(Boolean)
+          ),
+        ]
+      : [];
+
     const post = await prisma.post.create({
       data: {
         title: title.trim(),
@@ -99,6 +111,7 @@ export const POST = async (req) => {
         img: img || "",
         slug: slug.trim(),
         catSlug: catSlug || "tecnologia",
+        tags: cleanTags,
         userEmail: session.user.email,
       },
     });
