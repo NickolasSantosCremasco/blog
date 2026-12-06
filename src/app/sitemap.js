@@ -12,6 +12,7 @@ export default async function sitemap() {
         select: {
           slug: true,
           createdAt: true,
+          tags: true,
         },
         orderBy: {
           createdAt: "desc",
@@ -41,10 +42,22 @@ export default async function sitemap() {
     }));
 
     const categoryUrls = categories.map((cat) => ({
-      url: `${baseUrl}/blog?cat=${cat.slug}`,
+      url: `${baseUrl}/blog?cat=${encodeURIComponent(cat.slug)}`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.6,
+    }));
+
+    // Extrai tags únicas de todos os posts para indexação temática
+    const uniqueTags = [
+      ...new Set(posts.flatMap((post) => post.tags || []).filter(Boolean)),
+    ];
+
+    const tagUrls = uniqueTags.map((tag) => ({
+      url: `${baseUrl}/blog?tag=${encodeURIComponent(tag)}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.5,
     }));
 
     const storyUrls = stories.map((story) => ({
@@ -54,14 +67,37 @@ export default async function sitemap() {
       priority: 0.85,
     }));
 
-    return [
+    const staticUrls = [
       {
         url: baseUrl,
         lastModified: new Date(),
         changeFrequency: "daily",
         priority: 1.0,
       },
+      {
+        url: `${baseUrl}/blog`,
+        lastModified: new Date(),
+        changeFrequency: "daily",
+        priority: 0.7,
+      },
+      {
+        url: `${baseUrl}/about`,
+        lastModified: new Date(),
+        changeFrequency: "monthly",
+        priority: 0.6,
+      },
+      {
+        url: `${baseUrl}/contact`,
+        lastModified: new Date(),
+        changeFrequency: "monthly",
+        priority: 0.5,
+      },
+    ];
+
+    return [
+      ...staticUrls,
       ...categoryUrls,
+      ...tagUrls,
       ...postUrls,
       ...storyUrls,
     ];
