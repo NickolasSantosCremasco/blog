@@ -7,7 +7,6 @@ import ThemeProvider from '../providers/ThemeProvider'
 import AuthProvider from '../providers/AuthProvider'
 import { Analytics } from "@vercel/analytics/next"
 
-
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
@@ -40,7 +39,7 @@ export const metadata = {
       "Bastidores de desenvolvimento, IA, negócios digitais e finanças direto da prática.",
     images: [
       {
-        url: "/logo.png", 
+        url: "/logo.png",
         width: 1200,
         height: 630,
         alt: "Nickolas Blog",
@@ -58,26 +57,36 @@ export const metadata = {
     index: true,
     follow: true,
   },
+  other: {
+    "google-adsense-account": "ca-pub-3531164172299431",
+  },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="pt-br">
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3531164172299431"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className={inter.className}>
         <AuthProvider>
-        <ThemeContextProvider>
-          <ThemeProvider>
-            <div className='container'>
-              <div className='wrapper'>
-                <Navbar/>
-                {children}
-                <Footer/>
-                
+          <ThemeContextProvider>
+            <ThemeProvider>
+              <div className='container'>
+                <div className='wrapper'>
+                  <Navbar />
+                  {children}
+                  <Footer />
+                </div>
               </div>
-            </div>
-          </ThemeProvider>
-        </ThemeContextProvider>
+            </ThemeProvider>
+          </ThemeContextProvider>
         </AuthProvider>
+        <Analytics />
       </body>
     </html>
   )
