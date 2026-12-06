@@ -1,81 +1,195 @@
-.container {}
+.container {
+  margin-bottom: 16px;
+}
 
 .title {
-    margin: 50px 0px;
+  margin: 40px 0px 28px;
+  letter-spacing: -0.02em;
+}
+
+/* Revelação do título (mesmo padrão do Featured) */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.08em 0 0.14em;
+  margin: -0.08em 0 -0.14em;
+}
+
+.word {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform;
 }
 
 .categories {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .category {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    text-transform: capitalize;
-    width: 15%;
-    height: 80px;
-    border-radius: 10px;
-    transition: transform 0.15s ease;
+  --p: 100;
+  --accent: #fff;
+  --arrow: #0b1020;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  height: 76px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease;
+
+  /* estado inicial da entrada: o GSAP revela */
+  opacity: 0;
+  filter: blur(16px);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 calc(var(--p) * 1%),
+    transparent calc(var(--p) * 1% + 35%)
+  );
+  mask-image: linear-gradient(
+    90deg,
+    #000 calc(var(--p) * 1%),
+    transparent calc(var(--p) * 1% + 35%)
+  );
 }
 
 .category:hover {
-    transform: translateY(-2px);
+  transform: translateY(-2px);
 }
 
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 100%;
+  font-size: clamp(13px, 0.95vw, 15px);
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* ---------- Chip da seta cobrindo 100% do card no hover ---------- */
+.chip {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: inherit;
+  background-color: var(--accent);
+  pointer-events: none;
+  transition: width 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.arrow {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--arrow);
+  opacity: 0;
+  transform: translateX(-14px) rotate(180deg);
+  transition:
+    opacity 0.25s ease,
+    transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .category:hover .chip,
+  .category:focus-visible .chip {
+    width: 100%;
+  }
+
+  .category:hover .arrow,
+  .category:focus-visible .arrow {
+    opacity: 1;
+    transform: translateX(0) rotate(180deg);
+    transition-delay: 0.15s;
+  }
+}
+
+.category:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Cores por categoria ---------- */
 .category.empreendedorismo {
-    background-color: #57c4ff31;
+  background-color: #57c4ff31;
+  --accent: #57c4ff;
 }
 
 .category.ia {
-    background-color: #da85c731;
+  background-color: #da85c731;
+  --accent: #da85c7;
 }
 
 .category.financas {
-    background-color: #7dbb7f33;
+  background-color: #7dbb7f33;
+  --accent: #7dbb7f;
 }
 
 .category.tecnologia {
-    background-color: #ff795736;
+  background-color: #ff795736;
+  --accent: #ff7957;
 }
 
 .category.cultura {
-    background-color: #ffb04f45;
+  background-color: #ffb04f45;
+  --accent: #ffb04f;
 }
 
 .category.codigo {
-    background-color: #5e4fff31;
+  background-color: #5e4fff31;
+  --accent: #5e4fff;
+  --arrow: #ffffff;
 }
 
 .image {
-    border-radius: 50%;
-    object-fit: cover;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
+/* ---------- Responsivo ---------- */
 @media screen and (max-width: 1280px) {
-    .category {
-        width: 20%;
-    }
-}
-
-@media screen and (max-width: 1024px) {
-    .category {
-        width: 25%;
-    }
+  .categories {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media screen and (max-width: 768px) {
-    .category {
-        width: 45%;
-    }
+  .categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-@media screen and (max-width: 640px) {
-    .category {
-        width: 100%;
-    }
+@media screen and (max-width: 480px) {
+  .categories {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .arrow {
+    transition: none;
+  }
 }

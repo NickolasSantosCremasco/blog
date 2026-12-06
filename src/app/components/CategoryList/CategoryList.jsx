@@ -1,7 +1,5 @@
 import React from "react";
-import styles from "./categoryList.module.css";
-import Image from "next/image";
-import Link from "next/link";
+import CategoryGrid from "./CategoryGrid";
 
 const getData = async () => {
   const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/categories`, {
@@ -15,34 +13,12 @@ const getData = async () => {
   return res.json();
 };
 
+// Continua sendo Server Component: só busca os dados.
+// A animação (GSAP) vive no CategoryGrid, que é Client Component.
 const CategoryList = async () => {
   const data = await getData();
 
-  return (
-    <div className={styles.container}>
-      <h1 className={styles.title}>Categorias Populares</h1>
-      <div className={styles.categories}>
-        {data?.map((item) => (
-          <Link
-            href={`/blog?cat=${item.slug}`}
-            key={item.id}
-            className={`${styles.category} ${styles[item.slug]}`}
-          >
-            {item.img && (
-              <Image
-                src={item.img}
-                alt={item.title}
-                width={32}
-                height={32}
-                className={styles.image}
-              />
-            )}
-            {item.title}
-          </Link>
-        ))}
-      </div>
-    </div>
-  );
+  return <CategoryGrid data={data} />;
 };
 
 export default CategoryList;
