@@ -1,8 +1,11 @@
 .container {
-
-    flex: 5;
+  flex: 5;
+  min-width: 0;
 }
 
 .title {
-    margin: 50px 0;
+  margin: 36px 0 32px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }

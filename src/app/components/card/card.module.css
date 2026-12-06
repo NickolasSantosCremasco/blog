@@ -1,50 +1,117 @@
 .container {
-    margin-bottom: 50px;
-    display: flex;
-    align-items: center;
-    gap: 50px;
+  margin-bottom: 36px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--softBg);
+  display: flex;
+  align-items: center;
+  gap: 32px;
 }
 
 .imgContainer {
-    flex: 1;
-    height: 350px;
-    position: relative;
+  flex: 1;
+  height: 220px;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  display: block;
 }
 
 .image {
-    object-fit: cover;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.imgContainer:hover .image {
+  transform: scale(1.03);
 }
 
 .textContainer {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
+  flex: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
 }
 
 .date {
-    color: gray;
+  color: var(--softTextColor);
+}
+
+.separator {
+  color: var(--softTextColor);
 }
 
 .category {
-    color: crimson;
-    font-weight: 500;
+  color: crimson;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.titleLink {
+  text-decoration: none;
+  color: inherit;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: opacity 0.2s ease;
+}
+
+.titleLink:hover .title {
+  opacity: 0.85;
 }
 
 .desc {
-    font-size: 18px;
-    font-weight: 300;
-    color: var(--softTextColor);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--softTextColor);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .link {
-    border-bottom: 1px solid crimson;
-    width: max-content;
-    padding: 2px 0px;
+  margin-top: 4px;
+  border-bottom: 1px solid crimson;
+  width: max-content;
+  padding: 2px 0;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
 }
 
-@media screen and (max-width:1280px) {
-    .imageContainer {
-        display: none;
-    }
+.link:hover {
+  opacity: 0.8;
+}
+
+@media screen and (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .imgContainer {
+    width: 100%;
+    height: 200px;
+  }
 }
