@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const REASON_LABELS = {
   projeto: "Projeto",
   parceria: "Parceria",
@@ -50,6 +48,8 @@ export async function POST(req) {
         { status: 500 }
       );
     }
+
+    const resend = new Resend(process.env.RESEND_API_KEY);
 
     const { error } = await resend.emails.send({
       from: "Nickolas Blog <onboarding@resend.dev>",
