@@ -91,8 +91,8 @@ const Words = ({ text, attr }) =>
     ));
 
 /* Texto cinza que será "digitado" (leitores de tela leem o texto completo) */
-const Typed = ({ text, className }) => (
-    <p className={`${styles.text} ${className || ""}`} data-typed>
+const Typed = ({ text, className, ...props }) => (
+    <p className={`${styles.text} ${className || ""}`} data-typed {...props}>
         <span className={styles.sr}>{text}</span>
         <span aria-hidden="true">
             {text.split(" ").map((w, wi, arr) => (
@@ -141,7 +141,7 @@ const Section = ({ id, label, title, children }) => (
             <span className={`${styles.smallLabel} ${styles.reveal}`} data-block>
                 {label}
             </span>
-            <h2 id={id} className={styles.h2} aria-label={title}>
+            <h2 id={id} data-h2 className={styles.h2} aria-label={title}>
                 <Words text={title} attr="data-h2-word" />
             </h2>
         </header>
@@ -222,6 +222,7 @@ const Sobre = () => {
 
                 /* Máquina de escrever: roda UMA vez, o texto fica */
                 const typeOnce = (p, extraDelay = 0) => {
+                    if (!p) return;
                     const chars = gsap.utils.toArray(p.querySelectorAll("[data-ch]"));
                     if (!chars.length) return;
 
@@ -308,20 +309,22 @@ const Sobre = () => {
                 /* 4) Portfólio: cortina + zoom-out (uma vez) */
                 const pf = root.current.querySelector("[data-pf]");
                 const pfImg = root.current.querySelector("[data-pf-img]");
-                gsap.set(pfImg, { scale: 1.3 });
-                ScrollTrigger.create({
-                    trigger: pf,
-                    start: "top 85%",
-                    once: true,
-                    onEnter: () => {
-                        gsap.fromTo(
-                            pf,
-                            { clipPath: "inset(100% 0% 0% 0%)" },
-                            { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut" }
-                        );
-                        gsap.to(pfImg, { scale: 1, duration: 2.2, ease: "power3.out" });
-                    },
-                });
+                if (pf && pfImg) {
+                    gsap.set(pfImg, { scale: 1.3 });
+                    ScrollTrigger.create({
+                        trigger: pf,
+                        start: "top 85%",
+                        once: true,
+                        onEnter: () => {
+                            gsap.fromTo(
+                                pf,
+                                { clipPath: "inset(100% 0% 0% 0%)" },
+                                { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut" }
+                            );
+                            gsap.to(pfImg, { scale: 1, duration: 2.2, ease: "power3.out" });
+                        },
+                    });
+                }
             });
 
             /* ---------- Interações de mouse (não roda em tela de toque) ---------- */
@@ -353,39 +356,42 @@ const Sobre = () => {
                 const pf = root.current.querySelector("[data-pf]");
                 const mover = root.current.querySelector("[data-pf-move]");
                 const tag = root.current.querySelector("[data-pf-tag]");
-                gsap.set(tag, { xPercent: -50, yPercent: -50, scale: 0.6, opacity: 0 });
 
-                const tx = gsap.quickTo(tag, "x", { duration: 0.35, ease: "power3" });
-                const ty = gsap.quickTo(tag, "y", { duration: 0.35, ease: "power3" });
-                const mx = gsap.quickTo(mover, "x", { duration: 0.9, ease: "power3" });
-                const my = gsap.quickTo(mover, "y", { duration: 0.9, ease: "power3" });
+                if (pf && mover && tag) {
+                    gsap.set(tag, { xPercent: -50, yPercent: -50, scale: 0.6, opacity: 0 });
 
-                const onEnter = () => {
-                    gsap.to(tag, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" });
-                    gsap.to(mover, { scale: 1.05, duration: 0.9, ease: "power3.out" });
-                };
-                const onMove = (e) => {
-                    const r = pf.getBoundingClientRect();
-                    tx(e.clientX - r.left);
-                    ty(e.clientY - r.top);
-                    mx(-((e.clientX - r.left) / r.width - 0.5) * 28);
-                    my(-((e.clientY - r.top) / r.height - 0.5) * 18);
-                };
-                const onLeave = () => {
-                    gsap.to(tag, { opacity: 0, scale: 0.6, duration: 0.3, ease: "power3.in" });
-                    gsap.to(mover, { scale: 1, duration: 0.9, ease: "power3.out" });
-                    mx(0);
-                    my(0);
-                };
+                    const tx = gsap.quickTo(tag, "x", { duration: 0.35, ease: "power3" });
+                    const ty = gsap.quickTo(tag, "y", { duration: 0.35, ease: "power3" });
+                    const mx = gsap.quickTo(mover, "x", { duration: 0.9, ease: "power3" });
+                    const my = gsap.quickTo(mover, "y", { duration: 0.9, ease: "power3" });
 
-                pf.addEventListener("mouseenter", onEnter);
-                pf.addEventListener("mousemove", onMove);
-                pf.addEventListener("mouseleave", onLeave);
-                cleanups.push(() => {
-                    pf.removeEventListener("mouseenter", onEnter);
-                    pf.removeEventListener("mousemove", onMove);
-                    pf.removeEventListener("mouseleave", onLeave);
-                });
+                    const onEnter = () => {
+                        gsap.to(tag, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" });
+                        gsap.to(mover, { scale: 1.05, duration: 0.9, ease: "power3.out" });
+                    };
+                    const onMove = (e) => {
+                        const r = pf.getBoundingClientRect();
+                        tx(e.clientX - r.left);
+                        ty(e.clientY - r.top);
+                        mx(-((e.clientX - r.left) / r.width - 0.5) * 28);
+                        my(-((e.clientY - r.top) / r.height - 0.5) * 18);
+                    };
+                    const onLeave = () => {
+                        gsap.to(tag, { opacity: 0, scale: 0.6, duration: 0.3, ease: "power3.in" });
+                        gsap.to(mover, { scale: 1, duration: 0.9, ease: "power3.out" });
+                        mx(0);
+                        my(0);
+                    };
+
+                    pf.addEventListener("mouseenter", onEnter);
+                    pf.addEventListener("mousemove", onMove);
+                    pf.addEventListener("mouseleave", onLeave);
+                    cleanups.push(() => {
+                        pf.removeEventListener("mouseenter", onEnter);
+                        pf.removeEventListener("mousemove", onMove);
+                        pf.removeEventListener("mouseleave", onLeave);
+                    });
+                }
 
                 return () => cleanups.forEach((fn) => fn());
             });
@@ -417,7 +423,7 @@ const Sobre = () => {
                 </span>
             </h1>
             <div className={styles.tagline}>
-                <Typed text={TAGLINE} className={styles.taglineText} />
+                <Typed text={TAGLINE} className={styles.taglineText} data-tagline />
             </div>
 
             {/* ---------- 01 Quem sou ---------- */}
@@ -483,7 +489,7 @@ const Sobre = () => {
                     <span className={`${styles.smallLabel} ${styles.reveal}`} data-block>
                         04 — Portfólio
                     </span>
-                    <h2 id="portfolio" className={`${styles.h2} ${styles.h2Big}`} aria-label="Meus trabalhos mais recentes">
+                    <h2 id="portfolio" data-h2 className={`${styles.h2} ${styles.h2Big}`} aria-label="Meus trabalhos mais recentes">
                         <Words text="Meus trabalhos mais recentes" attr="data-h2-word" />
                     </h2>
                     <Typed text={PORTFOLIO} />
