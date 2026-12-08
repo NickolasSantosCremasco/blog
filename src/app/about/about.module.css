@@ -1,0 +1,439 @@
+.container {
+    --accent: #e8a817; /* mesmo amarelo do restante do site */
+    --line: rgba(128, 128, 128, 0.35);
+    margin-top: 30px;
+    padding-bottom: 80px;
+}
+
+/* ---------- Hero ---------- */
+.title {
+    font-size: clamp(2.6rem, 8.2vw, 6.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+}
+
+.mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding: 0.08em 0 0.14em;
+    margin: -0.08em 0 -0.14em;
+}
+
+.word {
+    display: inline-block;
+    opacity: 0;
+    will-change: transform;
+}
+
+.hl {
+    position: relative;
+    display: inline-block;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+.underline {
+    position: absolute;
+    left: 0;
+    bottom: -0.02em;
+    width: 100%;
+    height: 0.16em;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.underline path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 5;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.tagline {
+    margin-top: clamp(20px, 3vw, 36px);
+}
+
+.taglineText {
+    font-size: clamp(1.1rem, 1vw + 0.9rem, 1.6rem);
+}
+
+/* ---------- Entrada em blur + varredura (mesmo padrão dos cards) ---------- */
+.reveal {
+    --p: 100;
+    opacity: 0;
+    filter: blur(14px);
+    -webkit-mask-image: linear-gradient(
+        90deg,
+        #000 calc(var(--p) * 1%),
+        transparent calc(var(--p) * 1% + 35%)
+    );
+    mask-image: linear-gradient(
+        90deg,
+        #000 calc(var(--p) * 1%),
+        transparent calc(var(--p) * 1% + 35%)
+    );
+}
+
+/* ---------- Texto cinza digitado ---------- */
+.text {
+    font-size: clamp(1rem, 0.5vw + 0.9rem, 1.2rem);
+    line-height: 1.75;
+    font-weight: 300;
+    color: var(--softTextColor);
+    max-width: 58ch;
+}
+
+.typeWord {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.ch {
+    opacity: 0;
+}
+
+.cursor {
+    display: inline-block;
+    position: relative;
+    width: 0;
+    height: 1em;
+    vertical-align: -0.14em;
+}
+
+.cursor::after {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--accent);
+    animation: blink 1.05s step-end infinite;
+}
+
+.typing::after {
+    animation: none;
+    opacity: 1;
+}
+
+@keyframes blink {
+    0%,
+    49% {
+        opacity: 1;
+    }
+    50%,
+    100% {
+        opacity: 0;
+    }
+}
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.smallLabel {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--softTextColor);
+}
+
+/* ---------- Seções ---------- */
+.section {
+    margin-top: clamp(72px, 10vw, 140px);
+    padding-top: clamp(28px, 4vw, 48px);
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(28px, 6vw, 96px);
+    align-items: start;
+}
+
+.sectionHead {
+    position: sticky;
+    top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.h2 {
+    font-size: clamp(1.8rem, 3vw + 0.6rem, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+}
+
+.h2Big {
+    font-size: clamp(2.2rem, 5vw + 0.4rem, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.sectionBody {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 4vw, 44px);
+    min-width: 0;
+}
+
+/* ---------- Listas ---------- */
+.list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.item {
+    display: flex;
+    gap: 20px;
+    align-items: baseline;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+}
+
+.item:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.itemNum {
+    flex: none;
+    min-width: 2ch;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+}
+
+.itemTitle {
+    font-size: clamp(1.15rem, 0.8vw + 0.9rem, 1.45rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+}
+
+.itemDesc {
+    margin-top: 6px;
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--softTextColor);
+    max-width: 52ch;
+}
+
+/* ---------- Frase de destaque ---------- */
+.statement {
+    font-size: clamp(1.7rem, 2.6vw + 0.7rem, 2.8rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+}
+
+/* ---------- Botões (mesmo padrão do Featured) ---------- */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+}
+
+.button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    border: none;
+    border-radius: 2px;
+    background-color: #f2f2f2;
+    color: #0b1020;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.button:hover::before,
+.button:focus-visible::before {
+    transform: scaleX(1);
+}
+
+.arrowIcon {
+    transition: transform 0.4s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.button:hover .arrowIcon,
+.button:focus-visible .arrowIcon {
+    transform: translateX(5px);
+}
+
+.button:focus-visible,
+.linkU:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* link com sublinhado que corre no hover */
+.linkU {
+    width: max-content;
+    padding-bottom: 4px;
+    font-weight: 500;
+    text-decoration: none;
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 2px;
+    transition: background-size 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.linkU:hover,
+.linkU:focus-visible {
+    background-size: 100% 2px;
+}
+
+/* ---------- Portfólio ---------- */
+.portfolio {
+    margin-top: clamp(72px, 10vw, 140px);
+    padding-top: clamp(28px, 4vw, 48px);
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 4vw, 44px);
+}
+
+.pfHead {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.pf {
+    position: relative;
+    display: block;
+    aspect-ratio: 2.08 / 1;
+    overflow: hidden;
+    border-radius: 2px;
+    cursor: none;
+    clip-path: inset(100% 0% 0% 0%); /* GSAP abre a cortina */
+}
+
+.pfMove {
+    position: absolute;
+    inset: -4%;
+    will-change: transform;
+}
+
+.pfImg {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+}
+
+.pfImage {
+    object-fit: cover;
+}
+
+/* etiqueta que segue o mouse */
+.pfTag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    padding: 12px 18px;
+    border-radius: 2px;
+    background: var(--accent);
+    color: #0b1020;
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.pf:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* ---------- Responsivo ---------- */
+@media screen and (max-width: 900px) {
+    .section {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .sectionHead {
+        position: static;
+    }
+
+    .pf {
+        aspect-ratio: 16 / 10;
+        cursor: pointer;
+    }
+
+    .pfImage {
+        object-position: left center;
+    }
+
+    .pfTag {
+        display: none;
+    }
+}
+
+@media (hover: none) {
+    .pf {
+        cursor: pointer;
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .linkU {
+        align-self: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button::before,
+    .arrowIcon,
+    .linkU {
+        transition: none;
+    }
+}
