@@ -25,6 +25,7 @@ const MenuPosts = async ({ withImage }) => {
           href={`/posts/${item.slug}`}
           className={styles.item}
           key={item.id}
+          data-reveal
         >
           {withImage && item.img && (
             <div className={styles.imageContainer}>
@@ -40,7 +41,9 @@ const MenuPosts = async ({ withImage }) => {
             <span className={`${styles.category} ${styles[item.catSlug]}`}>
               {item.cat?.title || item.catSlug}
             </span>
-            <h3 className={styles.postTitle}>{item.title}</h3>
+            <h3 className={styles.postTitle}>
+              <span className={styles.titleText}>{item.title}</span>
+            </h3>
             <div className={styles.detail}>
               <span className={styles.username}>{item.user?.name}</span>
               <span className={styles.date}>
