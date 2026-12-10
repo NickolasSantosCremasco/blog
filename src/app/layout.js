@@ -1,5 +1,6 @@
 import Footer from './components/footer/Footer'
 import Navbar from './components/navbar/Navbar'
+import PageLoader from './components/Loader/PageLoader'
 import './globals.css'
 import { Inter } from 'next/font/google'
 import { ThemeContextProvider } from '../context/ThemeContext'
@@ -74,6 +75,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className={inter.className}>
+        <PageLoader />
         <AuthProvider>
           <ThemeContextProvider>
             <ThemeProvider>
