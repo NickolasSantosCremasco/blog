@@ -50,10 +50,10 @@ const AuthLinks = () => {
           <Link href="/" onClick={closeMenu}>
             Inicial
           </Link>
-          <Link href="/contato" onClick={closeMenu}>
+          <Link href="/contact" onClick={closeMenu}>
             Contato
           </Link>
-          <Link href="/sobre" onClick={closeMenu}>
+          <Link href="/about" onClick={closeMenu}>
             Sobre mim
           </Link>
 
