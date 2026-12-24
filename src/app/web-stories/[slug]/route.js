@@ -23,8 +23,8 @@ export async function GET(req, { params }) {
 
   const slides = Array.isArray(story.slides) ? story.slides : [];
   const storyUrl = `${baseUrl}/web-stories/${story.slug}`;
-  // Logo quadrado 96x96px mínimo exigido pelo AMP (pode colocar um ícone /logo.png em public/)
-  const publisherLogo = `${baseUrl}/favicon.ico`;
+  // Logo quadrado mínimo 96x96px em PNG/JPG (evita .ico no AMP)
+  const publisherLogo = `${baseUrl}/logo.png`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -36,7 +36,7 @@ export async function GET(req, { params }) {
     headline: story.title,
     image: [story.posterImg],
     datePublished: story.createdAt.toISOString(),
-    dateModified: story.updatedAt.toISOString(),
+    dateModified: (story.updatedAt || story.createdAt).toISOString(),
     author: {
       "@type": "Person",
       name: "Nickolas Cremasco",
@@ -56,6 +56,7 @@ export async function GET(req, { params }) {
     .map((slide, index) => {
       const pageId = index === 0 ? "cover" : `page-${index}`;
       const hasCta = slide.ctaUrl && slide.ctaText;
+      const headingTag = index === 0 ? "h1" : "h2";
 
       return `
       <amp-story-page id="${pageId}" auto-advance-after="7s">
@@ -72,7 +73,7 @@ export async function GET(req, { params }) {
         <amp-story-grid-layer template="vertical" class="bottom-gradient">
           <div class="content-box" animate-in="fly-in-bottom" animate-in-duration="0.5s">
             ${index === 0 ? `<span class="badge">NICKOLAS BLOG</span>` : ""}
-            <h1>${escapeHtml(slide.title || "")}</h1>
+            <${headingTag}>${escapeHtml(slide.title || "")}</${headingTag}>
             ${slide.text ? `<p>${escapeHtml(slide.text)}</p>` : ""}
           </div>
         </amp-story-grid-layer>
@@ -96,6 +97,7 @@ export async function GET(req, { params }) {
   <link rel="canonical" href="${storyUrl}" />
   <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="description" content="${escapeHtml(slides[0]?.text || story.title)}" />
   <script async src="https://cdn.ampproject.org/v0.js"></script>
   <script async custom-element="amp-story" src="https://cdn.ampproject.org/v0/amp-story-1.0.js"></script>
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
@@ -126,7 +128,7 @@ export async function GET(req, { params }) {
       border-radius: 4px;
       width: fit-content;
     }
-    h1 {
+    h1, h2 {
       font-size: 28px;
       line-height: 1.2;
       font-weight: 800;
