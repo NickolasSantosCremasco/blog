@@ -94,6 +94,31 @@ const WritePage = () => {
     ),
   ];
 
+  const extractYouTubeId = (url = "") => {
+    const match = url.match(
+      /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+    );
+    return match ? match[1] : null;
+  };
+
+  const handleAddVideo = () => {
+    const url = window.prompt("Cole o link do vídeo do YouTube:");
+    if (!url) return;
+
+    const videoId = extractYouTubeId(url.trim());
+    if (!videoId) {
+      alert(
+        "Link inválido. Cole uma URL válida do YouTube (ex: https://youtu.be/... ou https://www.youtube.com/watch?v=...)."
+      );
+      return;
+    }
+
+    const embedHtml = `<iframe class="ql-video" frameborder="0" allowfullscreen="true" src="https://www.youtube.com/embed/${videoId}"></iframe><p><br></p>`;
+
+    setValue((prev) => `${prev}${embedHtml}`);
+    setOpen(false);
+  };
+
   const previewTags = parseTags(tagsInput);
 
   const handleSubmit = async () => {
@@ -204,8 +229,19 @@ const WritePage = () => {
             <button className={styles.addButton} type="button">
               <Image src="/external.png" alt="" width={16} height={16} />
             </button>
-            <button className={styles.addButton} type="button">
-              <Image src="/video.png" alt="" width={16} height={16} />
+
+            <button
+              className={styles.addButton}
+              type="button"
+              onClick={handleAddVideo}
+              title="Inserir vídeo do YouTube"
+            >
+              <Image
+                src="/video.png"
+                alt="Inserir vídeo"
+                width={16}
+                height={16}
+              />
             </button>
           </div>
         )}
