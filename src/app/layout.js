@@ -12,7 +12,9 @@ import { GoogleAnalytics } from '@next/third-parties/google'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_BASE_URL || "https://nickolascremascoblog.vercel.app"
+  ),
   title: {
     default: "Nickolas Blog | Tecnologia, Código, Empreendedorismo e Finanças",
     template: "%s | Nickolas Blog",
@@ -42,8 +44,8 @@ export const metadata = {
     images: [
       {
         url: "/logo.png",
-        width: 1200,
-        height: 630,
+        width: 512,
+        height: 512,
         alt: "Nickolas Blog",
       },
     ],
@@ -55,10 +57,17 @@ export const metadata = {
       "Artigos sobre tecnologia, código, empreendedorismo e finanças.",
     images: ["/logo.png"],
   },
-  robots: {
+ robots: {
+  index: true,
+  follow: true,
+  googleBot: {
     index: true,
     follow: true,
+    "max-video-preview": -1,
+    "max-image-preview": "large",
+    "max-snippet": -1,
   },
+},
   other: {
     "google-adsense-account": "ca-pub-3531164172299431",
   },
