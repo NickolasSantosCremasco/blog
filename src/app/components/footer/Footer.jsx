@@ -62,8 +62,8 @@ const Footer = () => {
 
         <div className={styles.list}>
           <span className={styles.listTitle}>Legal</span>
-          <Link href="/politica-de-privacidade">Política de Privacidade</Link>
-          <Link href="/termos-de-uso">Termos de Uso</Link>
+          <Link href="/privacyPolicies">Política de Privacidade</Link>
+          <Link href="/useTerms">Termos de Uso</Link>
         </div>
       </div>
     </footer>
