@@ -4,6 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import Comments from "../../components/comments/Comments";
 import sanitizeHtml from "sanitize-html";
+import prisma from "../../utils/connect";
+import {
+  calculateReadingTime,
+  extractHeadingsAndAddIds,
+} from "../../utils/postHelpers";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_BASE_URL || "https://nickolascremascoblog.vercel.app";
@@ -18,6 +23,33 @@ const getData = async (slug) => {
   }
 
   return res.json();
+};
+
+const getRelatedPosts = async (currentSlug, catSlug, tags = []) => {
+  try {
+    return await prisma.post.findMany({
+      where: {
+        slug: { not: currentSlug },
+        OR: [
+          ...(catSlug ? [{ catSlug }] : []),
+          ...(tags.length > 0 ? [{ tags: { hasSome: tags } }] : []),
+        ],
+      },
+      take: 3,
+      orderBy: { createdAt: "desc" },
+      select: {
+        id: true,
+        slug: true,
+        title: true,
+        img: true,
+        createdAt: true,
+        catSlug: true,
+      },
+    });
+  } catch (err) {
+    console.error("Erro ao buscar posts relacionados:", err);
+    return [];
+  }
 };
 
 const sanitizePostContent = (html = "") =>
@@ -35,6 +67,8 @@ const sanitizePostContent = (html = "") =>
     allowedAttributes: {
       ...sanitizeHtml.defaults.allowedAttributes,
       a: ["href", "name", "target", "rel"],
+      h2: ["id", "class"],
+      h3: ["id", "class"],
       img: ["src", "alt", "title", "width", "height", "class"],
       iframe: [
         "src",
@@ -103,7 +137,11 @@ const SinglePage = async ({ params }) => {
   const data = await getData(slug);
 
   const tags = Array.isArray(data?.tags) ? data.tags : [];
-  const safeHtml = sanitizePostContent(data?.desc || "");
+  const readingTime = calculateReadingTime(data?.desc || "");
+  const sanitized = sanitizePostContent(data?.desc || "");
+  const { contentWithIds, headings } = extractHeadingsAndAddIds(sanitized);
+
+  const relatedPosts = await getRelatedPosts(slug, data?.catSlug, tags);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -148,7 +186,8 @@ const SinglePage = async ({ params }) => {
               <span className={styles.date}>
                 {data?.createdAt
                   ? new Date(data.createdAt).toLocaleDateString("pt-BR")
-                  : ""}
+                  : ""}{" "}
+                · {readingTime} min de leitura
               </span>
             </div>
           </div>
@@ -168,9 +207,27 @@ const SinglePage = async ({ params }) => {
 
       <div className={styles.content}>
         <div className={styles.post}>
+          {headings.length > 0 && (
+            <nav className={styles.toc} aria-label="Índice do artigo">
+              <strong>Neste artigo</strong>
+              <ul>
+                {headings.map((item) => (
+                  <li
+                    key={item.id}
+                    className={
+                      item.level === "h3" ? styles.tocSubItem : styles.tocItem
+                    }
+                  >
+                    <a href={`#${item.id}`}>{item.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+
           <div
             className={styles.description}
-            dangerouslySetInnerHTML={{ __html: safeHtml }}
+            dangerouslySetInnerHTML={{ __html: contentWithIds }}
           />
 
           {tags.length > 0 && (
@@ -185,6 +242,36 @@ const SinglePage = async ({ params }) => {
                 </Link>
               ))}
             </div>
+          )}
+
+          {relatedPosts.length > 0 && (
+            <section className={styles.related} aria-label="Artigos relacionados">
+              <h2>Artigos relacionados</h2>
+              <div className={styles.relatedGrid}>
+                {relatedPosts.map((post) => (
+                  <Link
+                    key={post.id}
+                    href={`/posts/${post.slug}`}
+                    className={styles.relatedCard}
+                  >
+                    {post.img && (
+                      <div className={styles.relatedImgWrapper}>
+                        <Image
+                          src={post.img}
+                          alt={post.title}
+                          fill
+                          className={styles.relatedImg}
+                        />
+                      </div>
+                    )}
+                    <div className={styles.relatedInfo}>
+                      <span className={styles.relatedCat}>{post.catSlug}</span>
+                      <h3>{post.title}</h3>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
           )}
 
           <div className={styles.comment}>
