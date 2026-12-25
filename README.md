@@ -17,7 +17,7 @@ Live: [nickolascremascoblog.vercel.app](https://nickolascremascoblog.vercel.app)
 - **Framework:** Next.js (App Router)
 - **ORM / Database:** Prisma
 - **Auth:** NextAuth
-- **Styling:** CSS Modules  (responsive with dark/light theme support)
+- **Styling:** CSS Modules (responsive with dark/light theme support)
 - **Storage / Uploads:** UploadThing
 - **Data Fetching:** SWR
 - **Security:** `sanitize-html`
@@ -30,3 +30,17 @@ Live: [nickolascremascoblog.vercel.app](https://nickolascremascoblog.vercel.app)
 
 ```bash
 npm install
+Configure your environment variables in .env (database URL, NextAuth secrets, UploadThing keys, and NEXT_PUBLIC_BASE_URL).
+
+Run the development server:
+
+Bash
+npm run dev
+Open http://localhost:3000 in your browser.
+
+Scripts
+Bash
+npm run dev       # Start development server
+npm run build     # Build for production
+npm run start     # Start production server
+npm run test:run  # Run Vitest unit tests
