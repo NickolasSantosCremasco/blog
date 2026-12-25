@@ -208,6 +208,142 @@
   transform: translateY(-1px);
 }
 
+/* Margem ao rolar por âncora do índice */
+.description h2,
+.description h3 {
+  scroll-margin-top: 24px;
+}
+
+/* --- Índice clicável (TOC) --- */
+.toc {
+  background-color: var(--softBg);
+  border-left: 4px solid #e8a817;
+  border-radius: 0 10px 10px 0;
+  padding: 18px 22px;
+  margin-bottom: 32px;
+}
+
+.toc strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+  color: var(--textColor);
+}
+
+.toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tocItem a,
+.tocSubItem a {
+  font-size: 15px;
+  color: var(--softTextColor);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.tocItem a:hover,
+.tocSubItem a:hover {
+  color: #e8a817;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tocSubItem {
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+/* --- Artigos relacionados --- */
+.related {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.related h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--textColor);
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.relatedCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--softBg);
+  text-decoration: none;
+  color: var(--textColor);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.relatedCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.relatedImgWrapper {
+  position: relative;
+  width: 100%;
+  height: 130px;
+}
+
+.relatedImg {
+  object-fit: cover;
+}
+
+.relatedInfo {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.relatedCat {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #e8a817;
+}
+
+.relatedInfo h3 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0;
+  color: var(--textColor);
+}
+
+/* Ajuste responsivo para os artigos relacionados */
+@media screen and (max-width: 1024px) {
+  .relatedGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .relatedGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* --- Responsividade --- */
 @media screen and (max-width: 1024px) {
   .infoContainer {
