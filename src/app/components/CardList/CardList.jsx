@@ -3,9 +3,14 @@ import styles from "./cardList.module.css";
 import Pagination from "../pagination/Pagination";
 import Card from "../card/Card";
 
-const getData = async (page, cat) => {
+const getData = async (page, cat, tag) => {
+  const params = new URLSearchParams();
+  params.set("page", String(page));
+  if (cat) params.set("cat", cat);
+  if (tag) params.set("tag", tag);
+
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/posts?page=${page}&cat=${cat || ""}`,
+    `${process.env.NEXT_PUBLIC_BASE_URL}/api/posts?${params.toString()}`,
     {
       cache: "no-store",
     }
@@ -18,8 +23,8 @@ const getData = async (page, cat) => {
   return res.json();
 };
 
-const CardList = async ({ page, cat }) => {
-  const { posts, count } = await getData(page, cat);
+const CardList = async ({ page, cat, tag }) => {
+  const { posts, count } = await getData(page, cat, tag);
 
   const POST_PER_PAGE = 5;
   const hasPrev = POST_PER_PAGE * (page - 1) > 0;

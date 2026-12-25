@@ -79,7 +79,7 @@ const WritePage = () => {
       return;
     }
 
-    const embedHtml = `<iframe class="ql-video" frameborder="0" allowfullscreen="true" src="https://www.youtube.com/embed/${videoId}"></iframe><p><br></p>`;
+    const embedHtml = `<iframe class="ql-video" frameborder="0" allowfullscreen="true" loading="lazy" title="Vídeo do YouTube" src="https://www.youtube.com/embed/${videoId}"></iframe><p><br></p>`;
 
     setValue((prev) => `${prev}${embedHtml}`);
     setOpen(false);

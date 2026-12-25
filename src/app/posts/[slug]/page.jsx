@@ -3,14 +3,15 @@ import styles from "./singlePage.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import Comments from "../../components/comments/Comments";
+import sanitizeHtml from "sanitize-html";
+
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL || "https://nickolascremascoblog.vercel.app";
 
 const getData = async (slug) => {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/posts/${slug}`,
-    {
-      cache: "no-store",
-    }
-  );
+  const res = await fetch(`${BASE_URL}/api/posts/${slug}`, {
+    cache: "no-store",
+  });
 
   if (!res.ok) {
     throw new Error("Failed");
@@ -18,6 +19,39 @@ const getData = async (slug) => {
 
   return res.json();
 };
+
+const sanitizePostContent = (html = "") =>
+  sanitizeHtml(html, {
+    allowedTags: sanitizeHtml.defaults.allowedTags.concat([
+      "img",
+      "h1",
+      "h2",
+      "h3",
+      "iframe",
+      "u",
+      "s",
+      "span",
+    ]),
+    allowedAttributes: {
+      ...sanitizeHtml.defaults.allowedAttributes,
+      a: ["href", "name", "target", "rel"],
+      img: ["src", "alt", "title", "width", "height", "class"],
+      iframe: [
+        "src",
+        "class",
+        "frameborder",
+        "allowfullscreen",
+        "allow",
+        "loading",
+        "title",
+      ],
+      "*": ["class"],
+    },
+    allowedIframeHostnames: ["www.youtube.com", "youtube.com"],
+    transformTags: {
+      a: sanitizeHtml.simpleTransform("a", { rel: "noopener noreferrer" }),
+    },
+  });
 
 export async function generateMetadata({ params }) {
   const { slug } = params;
@@ -69,8 +103,7 @@ const SinglePage = async ({ params }) => {
   const data = await getData(slug);
 
   const tags = Array.isArray(data?.tags) ? data.tags : [];
-  const baseUrl =
-    process.env.NEXT_PUBLIC_BASE_URL || "https://nickolascremascoblog.vercel.app";
+  const safeHtml = sanitizePostContent(data?.desc || "");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -84,7 +117,7 @@ const SinglePage = async ({ params }) => {
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${baseUrl}/posts/${slug}`,
+      "@id": `${BASE_URL}/posts/${slug}`,
     },
     ...(tags.length > 0 && { keywords: tags.join(", ") }),
   };
@@ -137,7 +170,7 @@ const SinglePage = async ({ params }) => {
         <div className={styles.post}>
           <div
             className={styles.description}
-            dangerouslySetInnerHTML={{ __html: data?.desc }}
+            dangerouslySetInnerHTML={{ __html: safeHtml }}
           />
 
           {tags.length > 0 && (
