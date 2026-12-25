@@ -143,15 +143,32 @@ const SinglePage = async ({ params }) => {
 
   const relatedPosts = await getRelatedPosts(slug, data?.catSlug, tags);
 
+  const cleanDescription = data?.desc
+    ? data.desc
+        .replace(/<[^>]*>?/gm, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 155)
+    : "Leia este artigo completo no Nickolas Blog.";
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: data?.title,
+    description: cleanDescription,
     image: data?.img ? [data.img] : [],
     datePublished: data?.createdAt,
+    dateModified: data?.updatedAt || data?.createdAt,
+    articleSection: data?.catSlug || "tecnologia",
     author: {
       "@type": "Person",
       name: data?.user?.name || "Nickolas Cremasco",
+      url: `${BASE_URL}/about`,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Nickolas Blog",
+      url: BASE_URL,
     },
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -160,15 +177,62 @@ const SinglePage = async ({ params }) => {
     ...(tags.length > 0 && { keywords: tags.join(", ") }),
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Início",
+        item: BASE_URL,
+      },
+      ...(data?.catSlug
+        ? [
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: data.catSlug,
+              item: `${BASE_URL}/blog?cat=${encodeURIComponent(data.catSlug)}`,
+            },
+          ]
+        : []),
+      {
+        "@type": "ListItem",
+        position: data?.catSlug ? 3 : 2,
+        name: data?.title,
+        item: `${BASE_URL}/posts/${slug}`,
+      },
+    ],
+  };
+
   return (
     <div className={styles.container}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
 
       <div className={styles.infoContainer}>
         <div className={styles.textContainer}>
+          <nav className={styles.breadcrumb} aria-label="Navegação">
+            <Link href="/">Início</Link>
+            <span>/</span>
+            {data?.catSlug && (
+              <>
+                <Link href={`/blog?cat=${encodeURIComponent(data.catSlug)}`}>
+                  {data.catSlug}
+                </Link>
+                <span>/</span>
+              </>
+            )}
+            <span className={styles.breadcrumbCurrent}>{data?.title}</span>
+          </nav>
+
           <h1 className={styles.title}>{data?.title}</h1>
           <div className={styles.user}>
             {data?.user?.image && (

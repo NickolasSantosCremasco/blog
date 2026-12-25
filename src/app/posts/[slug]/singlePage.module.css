@@ -331,6 +331,34 @@
   color: var(--textColor);
 }
 
+/* --- Breadcrumbs --- */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--softTextColor);
+  margin-bottom: 12px;
+}
+
+.breadcrumb a {
+  text-decoration: none;
+  color: var(--softTextColor);
+  transition: color 0.15s ease;
+}
+
+.breadcrumb a:hover {
+  color: #e8a817;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.breadcrumbCurrent {
+  color: var(--textColor);
+  font-weight: 500;
+}
+
 /* Ajuste responsivo para os artigos relacionados */
 @media screen and (max-width: 1024px) {
   .relatedGrid {

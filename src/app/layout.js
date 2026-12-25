@@ -11,10 +11,11 @@ import { GoogleAnalytics } from '@next/third-parties/google'
 
 const inter = Inter({ subsets: ['latin'] })
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL || "https://nickolascremascoblog.vercel.app"
+
 export const metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_BASE_URL || "https://nickolascremascoblog.vercel.app"
-  ),
+  metadataBase: new URL(BASE_URL),
   title: {
     default: "Nickolas Blog | Tecnologia, Código, Empreendedorismo e Finanças",
     template: "%s | Nickolas Blog",
@@ -33,6 +34,11 @@ export const metadata = {
   ],
   authors: [{ name: "Nickolas Cremasco" }],
   creator: "Nickolas Cremasco",
+  alternates: {
+    types: {
+      "application/rss+xml": `${BASE_URL}/feed.xml`,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "pt_BR",
@@ -57,17 +63,17 @@ export const metadata = {
       "Artigos sobre tecnologia, código, empreendedorismo e finanças.",
     images: ["/logo.png"],
   },
- robots: {
-  index: true,
-  follow: true,
-  googleBot: {
+  robots: {
     index: true,
     follow: true,
-    "max-video-preview": -1,
-    "max-image-preview": "large",
-    "max-snippet": -1,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
-},
   other: {
     "google-adsense-account": "ca-pub-3531164172299431",
   },
