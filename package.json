@@ -7,8 +7,11 @@
     "postinstall": "prisma generate",
     "build": "prisma generate && next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "vitest",
+    "test:run": "vitest run"
   },
+  
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",
     "@gsap/react": "^2.1.2",
@@ -33,6 +36,7 @@
   "devDependencies": {
     "@types/node": "26.6.2",
     "@types/react": "19.3.0",
-    "prisma": "^6.19.3"
+    "prisma": "^6.19.3",
+    "vitest": "^4.1.12"
   }
 }
